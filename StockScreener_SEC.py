@@ -2638,7 +2638,7 @@ def display_stock_analysis_form(stock_growth_analysis_df):
     editable_columns = ['category', 'notes', 'investment_category']
     # stock_growth_analysis_df=stock_growth_analysis_df[stock_growth_analysis_df['revenue_growth_slope'] > 0] # Filter to only show companies with positive revenue growth slope
 
-    columns = [ 'cik', 'ticker', 'company_and_ticker','industry','sector'] + editable_columns + ['curr_quantity','stock_price','volume','purchased_amount','sold_amount','Pct_Chg_from_Last_Sold_Price','current_holdings_value','total_return_pct', # 'price_range_52wks',
+    columns = [ 'cik', 'ticker', 'company_and_ticker','industry','sector'] + editable_columns + ['current_holdings_quantity','stock_price','volume','purchased_amount','sold_amount','Pct_Chg_from_Last_Sold_Price','current_holdings_value','total_return_pct', # 'price_range_52wks',
         'Pct_Chg_from_52_Wk_High', 'Pct_Chg_from_52_Wk_Low','Pct_Chg_from_7_Days_Ago',
         'Consolidated_Score','Growth_Quality','Recent_Momentum','Stability_Trend','Value_Pressure',
         'trailing_pe', 'forward_pe', 'trailing_ps', 'div_yield',
@@ -3159,7 +3159,7 @@ def display_stock_analysis_form(stock_growth_analysis_df):
                 'industry': st.column_config.TextColumn(label="industry", width=100),
                 'sector': st.column_config.TextColumn(label="sector"),
                 'investment_category': st.column_config.SelectboxColumn(label="Investment Category", help="Editable investment category for this stock", options=ss.filter_investment_category, width=100),
-                'curr_quantity':st.column_config.NumberColumn(label="Curr Quantity", help="Current Quantity Held", format='%.3f', width="small"),
+                'current_holdings_quantity':st.column_config.NumberColumn(label="Curr Quantity", help="Current Quantity Held", format='%.3f', width="small"),
                 'stock_price': st.column_config.NumberColumn(label="Stock Price", help="Current Stock Price", format='dollar'),
                 'volume': st.column_config.NumberColumn(label="Volume", help="Trading Volume", format='%,.0f', width="small"),
                 'purchased_amount':st.column_config.NumberColumn(label="Buy Amount", help="Total Amount Bought", format='dollar', step='int', width="small"),
